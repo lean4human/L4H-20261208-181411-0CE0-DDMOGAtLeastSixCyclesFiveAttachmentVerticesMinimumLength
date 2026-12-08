@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-181411-0CE0-DDMOGAtLeastSixCyclesFiveAttachmentVerticesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $p\\ge 6$, find the least common length $L\\ge 3$ for which $p$ vertex-disjoint directed $L$-cycles form an ornament with exactly five attachment vertices on some finite difference distance magic oriented base graph with its given labeling. Prove that the minimum is $4$ when $p\\equiv 2\\pmod 4$ and $3$ in every other residue class. For every such $p$, show that the stated length is attained and that it is a lower bound for the lengths feasible on any eligible base.",
+          "title": "Minimum common cycle length for at least six directed cycles with five attachment vertices",
+          "value": "Balance at the five attachment vertices forces the total of the cycle labels to be even. For triangles that parity rules out p congruent to two modulo four for every base order. Constructions using triangles in the other residue classes and squares in that class attain the resulting bounds."
+        },
+        "zh": {
+          "statement": "对每个整数 $p\\ge 6$，求最小公共长度 $L\\ge 3$，使 $p$ 条顶点互不相交的有向 $L$ 循环能在某个有限差分距离魔术定向底图上，按其给定标号构成恰有五个连接点的装饰。证明当 $p\\equiv 2\\pmod 4$ 时最小值为 $4$，其余余数类的最小值为 $3$。对每个这样的 $p$，证明所述长度可以达到，且它是任意符合条件的底图上所有可行长度的下界。",
+          "title": "至少六条有向循环恰有五个连接点时的最小公共循环长度",
+          "value": "五个连接点处的平衡迫使循环标号的总和为偶数。若使用三角形且循环数模四余二，任意底图阶数下的标号总和均为奇数。其余余数类的三角形构造和该余数类的四边形构造分别达到对应下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, Question 1.10, p. 4, restricted to s = 5 and p ≥ 6.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 1.6 and Table 1 credit Aceska, Lort and Ripperger [2] with four-cycle constructions. The fixed TrureTuring theorem fiveNode_minimum_lengths_ge_six proves the stated minimum and its attainment for all p ≥ 6 at five attachments.",
+        "revision": "5a46e34c8756d0756a4c30ef2ddc72cf04c6dafd",
+        "sha256": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262"
+      },
+      "state": "preparing",
+      "target_digest": "70d9853a3d7176cbaefe592c274b13a21ca449746152527fcfc8bdd91ba14928"
+    }
+  }
 }
