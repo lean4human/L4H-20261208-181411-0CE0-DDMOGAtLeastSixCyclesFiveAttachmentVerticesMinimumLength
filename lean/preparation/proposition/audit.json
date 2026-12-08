@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first four counts are 6, 7, 8 and 9. These include every residue class modulo four. Lengths zero, one and two are excluded by the simple-cycle convention.",
+      "clause": "cycle-count-and-length-domain",
+      "conclusion": "A uniform minimum is required at each cycle count in the stated domain.",
+      "definitions": "The directed cycle copies have one common length L. The search domain is the set of natural L satisfying the graph attachment conditions.",
+      "dependencies": "Aceska–Lort–Ripperger–Wilcher, arXiv:2611.10196v1, page 4, Question 1.10 and its discussion.",
+      "hypotheses": "The natural-number guard 6 ≤ p is equivalent to the stated integer domain. The feasible-length predicate separately guards L by 3 ≤ L.",
+      "nonvacuity": "In particular p = 6 is included and admits an attachment by six squares.",
+      "quantifiers": "Question 1.10 fixes positive integers p and s before minimizing L. Here s is fixed at five and the result is required for each p at least six.",
+      "scope_and_credit": "The four authors ask the general question. The TrureTuring dossier identifies the five-attachment restriction for at least six cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fewer than five base vertices cannot meet the cardinality requirement. There is no connectivity assumption.",
+      "clause": "oriented-ddm-base",
+      "conclusion": "A permitted base is any finite oriented DDM graph with its labeling, including edgeless graphs.",
+      "definitions": "Fintype supplies the finite vertex set and order. Std.Asymm excludes loops and both directions on an edge. Set.BijOn gives the positive consecutive base labels.",
+      "dependencies": "Definitions 1.1–1.2 and the paragraph following Definition 1.2 on pages 1–2. The zero-weight fact is also established by DDMOGSparsest24.weight_eq_zero in the pinned dependencies.",
+      "hypotheses": "The common weight of a consecutive bijective DDM labeling is zero. Multiplying each vertex weight by its positive label and summing cancels each ordered-arc contribution against its opposite contribution to the other endpoint. The empty case is vacuous and has weight constant zero as a witness.",
+      "nonvacuity": "The pinned proof uses edgeless bases of order five, six or seven and the initial-segment labeling.",
+      "quantifiers": "For each feasible L the base, its vertex type and its specified labeling are existential. Leastness then bounds every L with any such witness.",
+      "scope_and_credit": "The four-author preprint uses DDM definitions credited to its reference [3], Altman and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length three already has distinct predecessor and successor. Positive injective labels then give nonzero internal weights at all vertices for every legal L.",
+      "clause": "cycle-orientation-and-labeling",
+      "conclusion": "The internal weight is the predecessor label minus the successor label. The product gives exactly p vertex-disjoint directed L-cycles.",
+      "definitions": "Fin p indexes copies and Fin L indexes positions. The cyclic successor acts within each copy. The ornament Set.BijOn interval is n+1 through n+pL since the product vertex set has pL elements.",
+      "dependencies": "Definitions 1.1 and 1.5 and the directed-cycle notation of Question 1.10.",
+      "hypotheses": "L at least three makes the predecessor and successor distinct and gives NeZero L. The labels are all positive and pairwise distinct.",
+      "nonvacuity": "The pinned Lean constructions specify cyclic rows of distinct consecutive offsets for triangle and square witnesses.",
+      "quantifiers": "For fixed p and L there is a single label map on the disjoint union of the p copies.",
+      "scope_and_credit": "The preprint prescribes directed cycle copies and consecutive ornament labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since base labels are strictly positive, a zero internal weight adds no cross arc and no pair can be assigned both cross directions.",
+      "clause": "unshifted-weighted-join",
+      "conclusion": "Each cross arc restores zero weight on its cycle endpoint. A base vertex balances exactly when the sums of ornament labels in its two opposite-sign classes agree.",
+      "definitions": "The Sum vertex type keeps the base and ornament disjoint. The internal adjacency clauses preserve their arcs. The two cross-adjacency clauses implement the sign of the internal weight at shift zero.",
+      "dependencies": "Definitions 1.4–1.5 and Theorem 1.7. Theorem 1.7 gives sufficient balance conditions, and necessity follows by taking the new weight at a base vertex with its old weight zero.",
+      "hypotheses": "The magnitude is zero or equals a base label. The join is asymmetric and Sum.elim g h is a DDM labeling of the entire join.",
+      "nonvacuity": "Balanced constructions in the pinned theorem realize the join in all four residue classes.",
+      "quantifiers": "Every ornament vertex satisfies the magnitude condition. The combined labeling covers every vertex in the sum.",
+      "scope_and_credit": "Definitions 1.4 and 1.5 are credited to the preprint's references [1] and [2] respectively. The graph union of Definition 4.1 allows more general attachments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The six-square example of Proposition 2.7 has six attachment vertices. It lies outside this condition.",
+      "clause": "five-distinct-attachments",
+      "conclusion": "The cardinality is five even when several different cycle vertices use the same attachment vertex.",
+      "definitions": "attachmentNodes filters the base universe by existence of an incident cross arc in either direction.",
+      "dependencies": "Definition 1.5, Question 1.10 at s = 5 and Proposition 2.7 for the six-attachment comparison.",
+      "hypotheses": "Base labels are bijective and positive, so each distinct nonzero absolute weight corresponds to one participating base vertex.",
+      "nonvacuity": "The pinned constructions use the five magnitudes 1 through 5, all realized.",
+      "quantifiers": "The number of participating base vertices is exactly five for each feasible labeling.",
+      "scope_and_credit": "The source papers define an attachment vertex on the base. TrureTuring supplies the five-magnitude witnesses for this family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first values at p = 6, 7, 8 and 9 are 4, 3, 3 and 3. When the chosen length is four, excluding three proves the only additional inequality required.",
+      "clause": "attained-minimum",
+      "conclusion": "The least L is four for residue two and three for residues zero, one and three. For triangles in residue two the sum of the 3p consecutive ornament labels is odd at every base order, whereas the signed magnitude classes force an even sum.",
+      "definitions": "IsLeast pairs feasibility with the universal lower bound. The proposed least length is a residue-class formula.",
+      "dependencies": "Question 1.10 asks for a minimum. The pinned theorem fiveNode_minimum_lengths_ge_six supplies its value, lower bound and attainment for this restriction.",
+      "hypotheses": "Attainment ranges over labeled bases. The lower bound ranges over all feasible lengths regardless of base order.",
+      "nonvacuity": "The six-square seed extends by balanced squares. The three triangle seeds extend by balanced blocks of four triangles, preserving their five attachment magnitudes.",
+      "quantifiers": "For each p at least six, the displayed length belongs to the feasible set and is at most every element of it.",
+      "scope_and_credit": "The four authors pose the question. Theorem 1.6 and Table 1 credit Aceska–Lort–Ripperger [2] for four-cycle constructions. The pinned TrureTuring result supplies this complete answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20a99f8b3af7867f6f9d428af01e3c85e602c1d8a20daa4b94f75423b8275f4f",
+  "repository": "lean4human/L4H-20261208-181411-0CE0-DDMOGAtLeastSixCyclesFiveAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-4WfHPNLjw4YzI9xUp-lI4CM60Knz2IFIH5zBH3C5LDI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed restriction keeps the domain and the two obligations of the paper's minimum question. The clauses cover the fixed five sites, the universal cycle counts from six onward, the cycle-length domain, the finite labeled base, the directed cycle union and consecutive labels, and the unshifted weighted join with its exact site count. The two directions of the cross arcs agree with Definition 1.4 at shift zero. The attached union matches Definition 1.5. IsLeast requires a witness and a lower bound across all eligible bases. The fixed TrureTuring theorem supplies the closed formula for the restricted question and credits the preprint. The paper's four-cycle constructions and its six-square example with six attachments concern other parameter values.",
+  "source_digest": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262",
+  "target_id": "proposition"
+}
