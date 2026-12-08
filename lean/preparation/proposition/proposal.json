@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $p\\ge 6$, find the least common length $L\\ge 3$",
+      "id": "cycle-count-and-length-domain",
+      "lean_fragment": "∀ p : ℕ, 6 ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be the order of a finite oriented base graph $G$ with a specified difference distance magic labeling $g$",
+      "id": "oriented-ddm-base",
+      "lean_fragment": "Std.Asymm G.Adj ∧ FiveNodeCycleLengths.IsDDMLabeling G g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each ornament cycle is consistently directed around the cycle.",
+      "id": "cycle-orientation-and-labeling",
+      "lean_fragment": "⟨fun x y => y = (x.1, x.2 + 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At shift zero, weight $+a$ gives an arc from the cycle vertex to the base vertex labeled $a$, and weight $-a$ gives an arc in the reverse direction.",
+      "id": "unshifted-weighted-join",
+      "lean_fragment": "| .inl v, .inr x => FiveNodeCycleLengths.weight H h x = -g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly five distinct base vertices must be incident to the added arcs.",
+      "id": "five-distinct-attachments",
+      "lean_fragment": "(FiveNodeCycleLengths.attachmentNodes G g H h).card = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the minimum is $4$ when $p\\equiv 2\\pmod 4$ and $3$ in every other residue class.",
+      "id": "attained-minimum",
+      "lean_fragment": "IsLeast (FiveNodeCycleLengths.feasibleLengths p) (if p % 4 = 2 then 4 else 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a46e34c8756d0756a4c30ef2ddc72cf04c6dafd",
+  "reading": {
+    "en": {
+      "contribution": "This specialization asks for the attained minimum for every count of at least six directed cycles. The answer is four for counts congruent to two modulo four and three for all other counts.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.10 in arXiv:2611.10196v1. Aceska, Lort and Ripperger supply earlier four-cycle constructions in reference [2]. TrureTuring formalizes this restricted minimum at commit b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "The common length controls the number of consecutive cycle labels available to balance weights at five distinct attachment vertices.",
+      "statement": "For each integer $p\\ge 6$, find the least common length $L\\ge 3$ for which $p$ vertex-disjoint directed $L$-cycles form an ornament with exactly five attachment vertices on some finite difference distance magic oriented base graph with its given labeling. Prove that the minimum is $4$ when $p\\equiv 2\\pmod 4$ and $3$ in every other residue class. For every such $p$, show that the stated length is attained and that it is a lower bound for the lengths feasible on any eligible base.",
+      "title": "Minimum common cycle length for at least six directed cycles with five attachment vertices"
+    },
+    "zh": {
+      "contribution": "本题求至少六条有向循环在恰有五个连接点时可达到的最小公共长度。循环数模四余二时最小值为四，其余情形为三。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。参考文献 [2] 的 Aceska、Lort 和 Ripperger 给出了早期四循环构造。TrureTuring 在固定提交 b89bb4cfce96ac716857dc8d6ff588befbf65ffd 形式化证明了本题限定范围内的最小值。",
+      "motivation": "公共循环长度决定了可分配给循环顶点的连续标号数，这些标号须在五个不同的连接点处实现平衡。",
+      "statement": "对每个整数 $p\\ge 6$，求最小公共长度 $L\\ge 3$，使 $p$ 条顶点互不相交的有向 $L$ 循环能在某个有限差分距离魔术定向底图上，按其给定标号构成恰有五个连接点的装饰。证明当 $p\\equiv 2\\pmod 4$ 时最小值为 $4$，其余余数类的最小值为 $3$。对每个这样的 $p$，证明所述长度可以达到，且它是任意符合条件的底图上所有可行长度的下界。",
+      "title": "至少六条有向循环恰有五个连接点时的最小公共循环长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181411-0CE0-DDMOGAtLeastSixCyclesFiveAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "Counts start at six and the four smallest counts cover every residue. Feasibility requires length at least three and five distinct base vertices. Joined and base magic constants are zero by cancellation of paired weighted arc terms.",
+    "correspondence": {
+      "conclusion": "The residue-class value is feasible and is a lower bound for every feasible length. This is the assertion encoded by IsLeast.",
+      "correspondence": "A finite oriented graph can be represented on a finite Lean type, for example on Fin of its order after reindexing. The cycle union is Fin p × Fin L and the join is the sum of the two finite vertex types. All adjacency, labeling and weight conditions transport along the reindexing.",
+      "definitions": "Definitions 1.1–1.2 and 1.4–1.5 supply finite oriented graphs, consecutive DDM labels, incoming minus outgoing weights, the unshifted weighted sum and the count of incident base vertices.",
+      "hypotheses": "The p disjoint directed cycles share length at least three. The base has a given DDM labeling and the ornament uses the succeeding consecutive labels. The weighted join must be oriented and DDM and use exactly five base vertices.",
+      "reviewer": "site-review-4WfHPNLjw4YzI9xUp-lI4CM60Knz2IFIH5zBH3C5LDI",
+      "scope": "The target fixes s = 5 and p ≥ 6 with unshifted attachment. The general length problem also includes other positive p and s. In Question 1.9 the optimized variable is the count p. Definition 4.1 describes more general attachment schemes.",
+      "source_statement": "Question 1.10 on page 4 of arXiv:2611.10196v1 asks for the least common length for given positive cycle count and number of attachment vertices. This manuscript takes s = 5 and p ≥ 6."
+    },
+    "dependencies": "arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.4–1.5, Question 1.10, Theorems 1.6–1.7 and Proposition 2.7. The proof uses the fixed TrureTuring declaration fiveNode_minimum_lengths_ge_six. The frozen target imports only Mathlib.",
+    "domains": "Finite oriented labeled base graphs and p disjoint consistently directed cycles of length L. Natural number guards implement the stated positive integer domains and the labels live in consecutive intervals of integers.",
+    "nonvacuity": "The proof constructs qualifying attachments at all p ≥ 6, with edgeless bases of order five, six or seven as witnesses. The proof excludes triangles at every base order when p is congruent to two modulo four.",
+    "preparer": "site-publication-5a46e34c8756d0756a4c30ef2ddc72cf04c6dafd",
+    "reviewer": "site-review-4WfHPNLjw4YzI9xUp-lI4CM60Knz2IFIH5zBH3C5LDI",
+    "source_sha256": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262",
+    "target_digest": "70d9853a3d7176cbaefe592c274b13a21ca449746152527fcfc8bdd91ba14928"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, Question 1.10, p. 4, restricted to s = 5 and p ≥ 6.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 1.6 and Table 1 credit Aceska, Lort and Ripperger [2] with four-cycle constructions. The fixed TrureTuring theorem fiveNode_minimum_lengths_ge_six proves the stated minimum and its attainment for all p ≥ 6 at five attachments.",
+    "revision": "5a46e34c8756d0756a4c30ef2ddc72cf04c6dafd",
+    "sha256": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262"
+  },
+  "source_digest": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262",
+  "sources": {
+    "README.md": {
+      "sha256": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Data.Int.Interval\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Vertex weight is the sum of incoming labels minus the sum of outgoing labels. -/\nnoncomputable def FiveNodeCycleLengths.weight {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) (v : V) : ℤ :=\n  (∑ u, if u ∈ {u | G.Adj u v} then g u else 0) -\n    (∑ u, if u ∈ {u | G.Adj v u} then g u else 0)\n\n/-- A consecutive bijective labeling with a common vertex weight. -/\ndef FiveNodeCycleLengths.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v : V, FiveNodeCycleLengths.weight G g v = (k : ℤ)\n\n/-- There are p disjoint cycles, with an arc to the cyclic successor in each copy. -/\ndef FiveNodeCycleLengths.cycles (p L : ℕ) [NeZero L] : Digraph (Fin p × Fin L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- The weighted sum at shift zero preserves both graphs' internal arcs. -/\nnoncomputable def FiveNodeCycleLengths.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => FiveNodeCycleLengths.weight H h x = -g v\n    | .inr x, .inl v => FiveNodeCycleLengths.weight H h x = g v\n\nopen Classical in\n/-- The set of base vertices incident to at least one arc between the two graphs. -/\nnoncomputable def FiveNodeCycleLengths.attachmentNodes {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Finset V :=\n  Finset.univ.filter fun v => ∃ x,\n    (FiveNodeCycleLengths.weightedJoin G g H h).Adj (.inl v) (.inr x) ∨\n    (FiveNodeCycleLengths.weightedJoin G g H h).Adj (.inr x) (.inl v)\n\n/-- Definitions 1.4 and 1.5 at shift zero with exactly five attachment vertices. -/\ndef FiveNodeCycleLengths.IsAttachment {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, FiveNodeCycleLengths.weight H h x = 0 ∨\n    ∃ v, |FiveNodeCycleLengths.weight H h x| = g v) ∧\n  Std.Asymm (FiveNodeCycleLengths.weightedJoin G g H h).Adj ∧\n  FiveNodeCycleLengths.IsDDMLabeling\n    (FiveNodeCycleLengths.weightedJoin G g H h) (Sum.elim g h) ∧\n  (FiveNodeCycleLengths.attachmentNodes G g H h).card = 5\n\n/-- The feasible common lengths range over all finite oriented DDM bases and labelings. -/\ndef FiveNodeCycleLengths.feasibleLengths (p : ℕ) : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ) (h : Fin p × Fin L → ℤ),\n      Std.Asymm G.Adj ∧ FiveNodeCycleLengths.IsDDMLabeling G g ∧\n        FiveNodeCycleLengths.IsAttachment G g (FiveNodeCycleLengths.cycles p L) h}\n\n/-- Question 1.10 restricted to five attachment vertices and at least six cycles. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, 6 ≤ p →\n    IsLeast (FiveNodeCycleLengths.feasibleLengths p) (if p % 4 = 2 then 4 else 3)\n",
+    "state": "preparing",
+    "target_digest": "70d9853a3d7176cbaefe592c274b13a21ca449746152527fcfc8bdd91ba14928"
+  },
+  "target_id": "proposition"
+}

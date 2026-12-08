@@ -24,6 +24,30 @@
           "value": "五个连接点处的平衡迫使循环标号的总和为偶数。若使用三角形且循环数模四余二，任意底图阶数下的标号总和均为奇数。其余余数类的三角形构造和该余数类的四边形构造分别达到对应下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Counts start at six and the four smallest counts cover every residue. Feasibility requires length at least three and five distinct base vertices. Joined and base magic constants are zero by cancellation of paired weighted arc terms.",
+        "correspondence": {
+          "conclusion": "The residue-class value is feasible and is a lower bound for every feasible length. This is the assertion encoded by IsLeast.",
+          "correspondence": "A finite oriented graph can be represented on a finite Lean type, for example on Fin of its order after reindexing. The cycle union is Fin p × Fin L and the join is the sum of the two finite vertex types. All adjacency, labeling and weight conditions transport along the reindexing.",
+          "definitions": "Definitions 1.1–1.2 and 1.4–1.5 supply finite oriented graphs, consecutive DDM labels, incoming minus outgoing weights, the unshifted weighted sum and the count of incident base vertices.",
+          "hypotheses": "The p disjoint directed cycles share length at least three. The base has a given DDM labeling and the ornament uses the succeeding consecutive labels. The weighted join must be oriented and DDM and use exactly five base vertices.",
+          "reviewer": "site-review-4WfHPNLjw4YzI9xUp-lI4CM60Knz2IFIH5zBH3C5LDI",
+          "scope": "The target fixes s = 5 and p ≥ 6 with unshifted attachment. The general length problem also includes other positive p and s. In Question 1.9 the optimized variable is the count p. Definition 4.1 describes more general attachment schemes.",
+          "source_statement": "Question 1.10 on page 4 of arXiv:2611.10196v1 asks for the least common length for given positive cycle count and number of attachment vertices. This manuscript takes s = 5 and p ≥ 6."
+        },
+        "dependencies": "arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.4–1.5, Question 1.10, Theorems 1.6–1.7 and Proposition 2.7. The proof uses the fixed TrureTuring declaration fiveNode_minimum_lengths_ge_six. The frozen target imports only Mathlib.",
+        "domains": "Finite oriented labeled base graphs and p disjoint consistently directed cycles of length L. Natural number guards implement the stated positive integer domains and the labels live in consecutive intervals of integers.",
+        "evidence": {
+          "audit_sha256": "e8a7e31e73b933cbff148bd40e8ff841916c2d672433f44eeb6106ea2b1e35a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20a99f8b3af7867f6f9d428af01e3c85e602c1d8a20daa4b94f75423b8275f4f"
+        },
+        "nonvacuity": "The proof constructs qualifying attachments at all p ≥ 6, with edgeless bases of order five, six or seven as witnesses. The proof excludes triangles at every base order when p is congruent to two modulo four.",
+        "preparer": "site-publication-5a46e34c8756d0756a4c30ef2ddc72cf04c6dafd",
+        "reviewer": "site-review-4WfHPNLjw4YzI9xUp-lI4CM60Knz2IFIH5zBH3C5LDI",
+        "source_sha256": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262",
+        "target_digest": "70d9853a3d7176cbaefe592c274b13a21ca449746152527fcfc8bdd91ba14928"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "5a46e34c8756d0756a4c30ef2ddc72cf04c6dafd",
         "sha256": "fdf7a1abdc8dc0109a19b9cb6458fd61f63bc25e6c433f5d8234ef6bd4970262"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "70d9853a3d7176cbaefe592c274b13a21ca449746152527fcfc8bdd91ba14928"
     }
   }
